@@ -89,7 +89,7 @@ public class LinkedListQueue<E> implements Queue<E>, Iterable<E> {
             public E next() {
                 E value = p.value;
                 p = p.next;
-                return null;
+                return value;
             }
         };
     }

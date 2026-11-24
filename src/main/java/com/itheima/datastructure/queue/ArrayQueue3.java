@@ -3,9 +3,9 @@ package com.itheima.datastructure.queue;
 import java.util.Iterator;
 
 public class ArrayQueue3<E> implements Queue<E>, Iterable<E> {
-    private final E[] array;
-    private int head = 0;
-    private int tail = 0;
+    final E[] array;
+    int head = 0;
+    int tail = 0;
 
     public ArrayQueue3(int capacity) {
         array = (E[]) new Object[capacity];
