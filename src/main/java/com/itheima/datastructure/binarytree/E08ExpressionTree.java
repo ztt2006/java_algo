@@ -5,7 +5,7 @@ import java.util.LinkedList;
 public class E08ExpressionTree {
 
 
-    public TreeNode constructExpressionTree(String[] tokens) {
+   /*  public TreeNode constructExpressionTree(String[] tokens) {
         LinkedList<TreeNode> stack = new LinkedList<>();
         for (String t : tokens) {
             switch (t) {
@@ -21,5 +21,5 @@ public class E08ExpressionTree {
             }
         }
         return stack.pop();
-    }
+    } */
 }
