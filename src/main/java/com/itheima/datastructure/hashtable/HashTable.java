@@ -1,5 +1,9 @@
 package com.itheima.datastructure.hashtable;
 
+import java.util.Arrays;
+import java.util.Map;
+import java.util.stream.Collectors;
+
 public class HashTable {
 
     static class Entry {
@@ -124,7 +128,44 @@ public class HashTable {
         return null;
     }
 
+    public Object get(Object key) {
+        return get(key.hashCode(), key);
+    }
+
+    public void put(Object key, Object value) {
+        put(key.hashCode(), key, value);
+    }
+
+    public Object remove(Object key) {
+        return remove(key.hashCode(), key);
+    }
+
+    public void print() {
+        int[] sums = new int[table.length];
+        for (int i = 0; i < table.length; i++) {
+            Entry p = table[i];
+            while (p != null) {
+                sums[i]++;
+                p = p.next;
+            }
+        }
+        // System.out.println(Arrays.toString(sums));
+        Map<Integer, Long> collect = Arrays.stream(sums).boxed().collect(Collectors.groupingBy(e -> e, Collectors.counting()));
+        System.out.println(collect);
+    }
+
+
+    public int size() {
+        return size;
+    }
+
+
     public static void main(String[] args) {
-        Object obj = new Object();
+        HashTable table = new HashTable();
+        for (int i = 0; i < 200000; i++) {
+            Object obj = new Object();
+            table.put(obj, obj);
+        }
+        table.print();
     }
 }
